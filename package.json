@@ -1,0 +1,15 @@
+{
+  "name": "gutenberg-lab",
+  "private": true,
+  "scripts": {
+    "wp:start": "wp-env start",
+    "wp:stop": "wp-env stop",
+    "wp:reset": "wp-env clean all",
+    "wp:cli": "wp-env run cli wp",
+    "dev": "npm --prefix lab-blocks start",
+    "build": "npm --prefix lab-blocks run build"
+  },
+  "devDependencies": {
+    "@wordpress/env": "latest"
+  }
+}
