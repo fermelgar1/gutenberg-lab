@@ -22,3 +22,19 @@ npm run dev          # compila lab-blocks en modo watch
 - `lab-blocks/` — plugin con bloques propios (creado con `@wordpress/create-block`).
   Agrega más bloques con: `cd lab-blocks/src && npx @wordpress/create-block@latest otro-bloque --no-plugin --namespace lab`
 - Plugin Gutenberg (última estable) instalado para probar features nuevas.
+
+## Front-end en React (headless)
+`frontend/` es una app Vite + React que muestra el contenido de WordPress con un **renderizador híbrido**:
+
+- Bloques propios (`lab/tarjeta`) → componente de React (`frontend/src/blocks/Tarjeta.jsx`), con sus atributos como props.
+- Bloques core → HTML de respaldo generado por WordPress, convertido con `html-react-parser`.
+
+```bash
+npm install --prefix frontend   # la primera vez
+npm run front                   # http://localhost:5173
+```
+
+Piezas clave:
+- `lab-blocks/includes/rest-blocks.php` — agrega el campo `blocks` a la REST API (`parse_blocks()` + defaults de `block.json` + `render_block()` como respaldo).
+- `frontend/src/BlockRenderer.jsx` — el mapa nombre de bloque → componente.
+- `frontend/vite.config.js` — proxy a `localhost:8888` (sin CORS) y acceso a los estilos del plugin, que el componente reutiliza.

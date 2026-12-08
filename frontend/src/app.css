@@ -1,0 +1,82 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, sans-serif;
+	color: #1e1e1e;
+	background: #f6f7f7;
+	line-height: 1.6;
+}
+
+a {
+	color: #3858e9;
+}
+
+.cabecera {
+	display: flex;
+	align-items: baseline;
+	gap: 1rem;
+	padding: 1rem 2rem;
+	background: #1e1e1e;
+	color: #ccc;
+	font-size: 0.85rem;
+}
+
+.cabecera a {
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.1rem;
+	text-decoration: none;
+}
+
+.contenido {
+	max-width: 720px;
+	margin: 2rem auto;
+	padding: 0 1.5rem;
+}
+
+/* El contenido de los bloques va con espacio vertical entre ellos. */
+.entrada > * + * {
+	margin-top: 1.5rem;
+}
+
+/* alignwide: más ancho que la columna de texto. */
+.entrada .alignwide {
+	width: min(1000px, calc(100vw - 3rem));
+	margin-left: 50%;
+	transform: translateX(-50%);
+}
+
+.volver {
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+
+.lista {
+	padding: 0;
+	list-style: none;
+}
+
+.lista li {
+	display: flex;
+	justify-content: space-between;
+	padding: 1rem 0;
+	border-bottom: 1px solid #ddd;
+}
+
+.lista time {
+	color: #777;
+	font-size: 0.85rem;
+}
+
+.estado {
+	color: #777;
+}
+
+.estado--error {
+	color: #d63638;
+}

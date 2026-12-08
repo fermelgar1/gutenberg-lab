@@ -8,7 +8,8 @@
     "wp:cli": "wp-env run cli wp",
     "dev": "npm --prefix lab-blocks start",
     "build": "npm --prefix lab-blocks run build",
-    "code": "open -a \"Visual Studio Code\" ."
+    "code": "open -a \"Visual Studio Code\" .",
+    "front": "npm --prefix frontend run dev"
   },
   "devDependencies": {
     "@wordpress/env": "latest"
