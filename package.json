@@ -7,7 +7,8 @@
     "wp:reset": "wp-env clean all",
     "wp:cli": "wp-env run cli wp",
     "dev": "npm --prefix lab-blocks start",
-    "build": "npm --prefix lab-blocks run build"
+    "build": "npm --prefix lab-blocks run build",
+    "code": "open -a \"Visual Studio Code\" ."
   },
   "devDependencies": {
     "@wordpress/env": "latest"

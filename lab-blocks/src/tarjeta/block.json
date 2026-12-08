@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lab/tarjeta",
+	"version": "0.1.0",
+	"title": "Tarjeta",
+	"category": "design",
+	"icon": "id-alt",
+	"description": "Tarjeta con imagen, título, texto y botón.",
+	"keywords": [ "card", "tarjeta" ],
+	"textdomain": "lab-blocks",
+	"attributes": {
+		"titulo": { "type": "string", "default": "" },
+		"texto": { "type": "string", "default": "" },
+		"imagenId": { "type": "number" },
+		"imagenUrl": { "type": "string" },
+		"imagenAlt": { "type": "string", "default": "" },
+		"botonTexto": { "type": "string", "default": "Ver más" },
+		"botonUrl": { "type": "string", "default": "" },
+		"colorAcento": { "type": "string", "default": "#3858e9" }
+	},
+	"example": {
+		"attributes": {
+			"titulo": "Mi tarjeta",
+			"texto": "Un texto corto de ejemplo para la tarjeta.",
+			"botonTexto": "Ver más"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

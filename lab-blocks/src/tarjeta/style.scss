@@ -1,0 +1,63 @@
+/**
+ * Estilos de la Tarjeta: se cargan en el editor y en el sitio.
+ * El color viene del atributo colorAcento como variable CSS.
+ */
+.wp-block-lab-tarjeta {
+	--tarjeta-acento: #3858e9;
+
+	max-width: 360px;
+	overflow: hidden;
+	border: 1px solid #e0e0e0;
+	border-top: 4px solid var(--tarjeta-acento);
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+	&.alignwide {
+		max-width: none;
+		display: grid;
+		grid-template-columns: 2fr 3fr;
+	}
+
+	.lab-tarjeta__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.lab-tarjeta__cuerpo {
+		padding: 1.25rem 1.5rem 1.5rem;
+	}
+
+	.lab-tarjeta__titulo {
+		margin: 0 0 0.5rem;
+		font-size: 1.25rem;
+		line-height: 1.3;
+	}
+
+	.lab-tarjeta__texto {
+		margin: 0 0 1.25rem;
+		color: #555;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	.lab-tarjeta__boton {
+		display: inline-block;
+		padding: 0.6rem 1.1rem;
+		border-radius: 6px;
+		background: var(--tarjeta-acento);
+		color: #fff;
+		font-weight: 600;
+		font-size: 0.9rem;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			filter: brightness(0.9);
+			color: #fff;
+		}
+	}
+}

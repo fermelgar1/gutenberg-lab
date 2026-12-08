@@ -1,0 +1,15 @@
+/**
+ * Estilos solo para el editor.
+ */
+.wp-block-lab-tarjeta {
+	.lab-tarjeta__media .components-placeholder {
+		min-height: 180px;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	// En el editor el botón es un <span> editable: que el cursor sea de texto.
+	.lab-tarjeta__boton {
+		cursor: text;
+	}
+}
