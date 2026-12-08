@@ -59,7 +59,7 @@ function Entrada() {
 		<article className="entrada">
 			<Link to="/" className="volver">← Entradas</Link>
 			<h1>{ html( post.title.rendered ) }</h1>
-			<BlockRenderer blocks={ post.blocks } />
+			<BlockRenderer blocks={ post.blocks_data } />
 		</article>
 	);
 }

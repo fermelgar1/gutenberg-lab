@@ -2,7 +2,12 @@
 /**
  * Expone los bloques de cada entrada como datos en la REST API (para un front-end headless).
  *
- * GET /wp-json/wp/v2/posts/8?_fields=id,title,blocks
+ * GET /wp-json/wp/v2/posts/8?_fields=id,title,blocks_data
+ *
+ * OJO: el campo NO puede llamarse `blocks`. El editor de Gutenberg lee la entrada
+ * por REST (context=edit) y usa la propiedad `blocks` como sus bloques en memoria;
+ * si la pisamos, el editor intenta serializar nuestros objetos y falla.
+ * Por eso además solo se expone en context=view (el front-end), nunca en edit.
  *
  * Cada bloque trae:
  * - name:        "lab/tarjeta", "core/paragraph"...
@@ -50,7 +55,7 @@ add_action(
 	function () {
 		register_rest_field(
 			array( 'post', 'page' ),
-			'blocks',
+			'blocks_data',
 			array(
 				'get_callback' => function ( $post ) {
 					$content = get_post_field( 'post_content', $post['id'] );
@@ -59,7 +64,7 @@ add_action(
 				'schema'       => array(
 					'description' => 'Bloques de la entrada como datos estructurados.',
 					'type'        => 'array',
-					'context'     => array( 'view', 'edit' ),
+					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 			)

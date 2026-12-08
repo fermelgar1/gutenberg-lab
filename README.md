@@ -35,6 +35,6 @@ npm run front                   # http://localhost:5173
 ```
 
 Piezas clave:
-- `lab-blocks/includes/rest-blocks.php` — agrega el campo `blocks` a la REST API (`parse_blocks()` + defaults de `block.json` + `render_block()` como respaldo).
+- `lab-blocks/includes/rest-blocks.php` — agrega el campo `blocks_data` a la REST API (solo `context=view`; no puede llamarse `blocks` porque choca con el editor) (`parse_blocks()` + defaults de `block.json` + `render_block()` como respaldo).
 - `frontend/src/BlockRenderer.jsx` — el mapa nombre de bloque → componente.
 - `frontend/vite.config.js` — proxy a `localhost:8888` (sin CORS) y acceso a los estilos del plugin, que el componente reutiliza.

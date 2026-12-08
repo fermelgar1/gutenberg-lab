@@ -17,5 +17,5 @@ async function get( path ) {
 /** Lista de entradas: solo lo necesario para el índice. */
 export const getPosts = () => get( '/posts?_fields=id,title,date&per_page=20' );
 
-/** Una entrada con sus bloques como datos (campo `blocks` del plugin lab-blocks). */
-export const getPost = ( id ) => get( `/posts/${ id }?_fields=id,title,date,blocks` );
+/** Una entrada con sus bloques como datos (campo `blocks_data` del plugin lab-blocks). */
+export const getPost = ( id ) => get( `/posts/${ id }?_fields=id,title,date,blocks_data` );
